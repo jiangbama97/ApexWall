@@ -1,0 +1,60 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_tag:
+        description: "版本备注（例如 phase1）"
+        required: false
+        default: "dev"
+  push:
+    branches:
+      - "build"
+    tags:
+      - "v*"
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Xcode Environment
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Release .app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ApexWall.xcodeproj \
+            -scheme ApexWall \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ApexWall.app Payload/
+          zip -r -y ApexWall-unsigned.ipa Payload
+          ls -lh ApexWall-unsigned.ipa
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexWall-iOS-${{ github.event.inputs.build_tag || github.ref_name }}
+          path: ApexWall-unsigned.ipa
+          retention-days: 14
