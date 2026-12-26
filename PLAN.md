@@ -1,11 +1,11 @@
 # ApexWall Development Plan
 
 ## Phase 1: Skeleton & Season Standby Hub
-- [ ] Create `.gitignore` and `project.yml` (XcodeGen, iOS 17.0+, Swift 5.9, zero SPM)
-- [ ] Build `DesignSystem.swift` (OLED tokens, 2026/2027 constructor colors, TyreBadgeView, PitCardModifier, PitHaptics)
-- [ ] Build `APIClient.swift` + `NetworkLogger.swift` (disk cache, throttling, debug log buffer)
-- [ ] Build `JolpicaService.swift` (calendar in Asia/Shanghai, driver & constructor standings, off-season fallback)
-- [ ] Build `RootTabView.swift` (4 tabs) + complete `SeasonView` (next race hero card, numericText countdown, timetable, standings, triple-tap DebugConsoleView)
+- [x] Create `.gitignore` and `project.yml` (XcodeGen, iOS 17.0+, Swift 5.9, zero SPM)
+- [x] Build `DesignSystem.swift` (OLED tokens, 2026/2027 constructor colors, TyreBadgeView, PitCardModifier, PitHaptics)
+- [x] Build `APIClient.swift` + `NetworkLogger.swift` (disk cache, throttling, debug log buffer)
+- [x] Build `JolpicaService.swift` (calendar in Asia/Shanghai, driver & constructor standings, off-season fallback)
+- [x] Build `RootTabView.swift` (4 tabs) + complete `SeasonView` (next race hero card, numericText countdown, timetable, standings, triple-tap DebugConsoleView)
 - [ ] **Gate 1 (User CI)**: Green `.ipa` build verified on iPhone
 
 ## Phase 2: OpenF1 Replay Engine, Timing Tower, Track Map & Pit Window Ring

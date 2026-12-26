@@ -1,0 +1,30 @@
+# XcodeGen generated project (CI generates via `xcodegen generate`)
+*.xcodeproj
+*.xcworkspace
+
+# Xcode build & user state
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+Payload/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager / Misc
+.build/
+.swiftpm/
+Package.resolved
+
+# macOS / Editors
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+.vscode/
+.idea/
