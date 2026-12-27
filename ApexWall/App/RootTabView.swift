@@ -8,28 +8,15 @@ public enum AppTab: String, CaseIterable, Hashable {
 }
 
 struct RootTabView: View {
-    // Phase 1 defaults to Season Hub
-    @State private var selectedTab: AppTab = .season
+    @State private var selectedTab: AppTab = .pitWall
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            FeaturePlaceholderView(
-                moduleCode: "MOD-01",
-                phaseTag: "PHASE 2",
-                title: "Pit Wall",
-                subtitle: "实时计时塔 · 120Hz 赛道图 · 360° 进站窗口雷达",
-                systemImage: "flag.checkered.2.crossed",
-                highlights: [
-                    "OpenF1 3.7Hz -> 120fps 平滑赛道插值与回放倍速",
-                    "Gap / Interval 一键切换与车手聚焦高亮",
-                    "静态赛道缓存与动态车点分层渲染"
-                ],
-                showTyrePreview: true
-            )
-            .tabItem {
-                Label("Pit Wall", systemImage: "flag.checkered")
-            }
-            .tag(AppTab.pitWall)
+            PitWallView()
+                .tabItem {
+                    Label("Pit Wall", systemImage: "flag.checkered")
+                }
+                .tag(AppTab.pitWall)
 
             FeaturePlaceholderView(
                 moduleCode: "MOD-02",

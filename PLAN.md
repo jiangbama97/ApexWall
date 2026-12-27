@@ -6,12 +6,12 @@
 - [x] Build `APIClient.swift` + `NetworkLogger.swift` (disk cache, throttling, debug log buffer)
 - [x] Build `JolpicaService.swift` (calendar in Asia/Shanghai, driver & constructor standings, off-season fallback)
 - [x] Build `RootTabView.swift` (4 tabs) + complete `SeasonView` (next race hero card, numericText countdown, timetable, standings, triple-tap DebugConsoleView)
-- [ ] **Gate 1 (User CI)**: Green `.ipa` build verified on iPhone
+- [x] **Gate 1 (User CI)**: Green `.ipa` build verified on iPhone (CI Verified — 441 KB artifact)
 
 ## Phase 2: OpenF1 Replay Engine, Timing Tower, Track Map & Pit Window Ring
-- [ ] Build `OpenF1Service.swift` (2026 GP picker, throttled queue + disk cache + loading progress)
-- [ ] Build `RaceSessionEngine.swift` & `TrackInterpolator.swift` (play/pause, 1x/2x/5x/10x, scrubber, 3.7Hz -> 120fps interpolation)
-- [ ] Build `PitWallView` (status capsule, switchable Track Map <-> 360° Pit Window Radar, high-density Timing Tower with Gap/Int toggle & driver focus)
+- [x] Build `OpenF1Service.swift` (2026 GP picker, throttled queue + disk cache + loading progress)
+- [x] Build `RaceSessionEngine.swift` & `TrackInterpolator.swift` (play/pause, 1x/2x/5x/10x, scrubber, 3.7Hz -> 120fps interpolation)
+- [x] Build `PitWallView` (status capsule, switchable Track Map <-> 360° Pit Window Radar, high-density Timing Tower with Gap/Int toggle & driver focus)
 - [ ] **Gate 2 (User CI)**: Green `.ipa` build verified on iPhone
 
 ## Phase 3: Telemetry Lab, Race Control & Radio, Landscape Cockpit
